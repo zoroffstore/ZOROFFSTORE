@@ -1,0 +1,1 @@
+{"dependencies":{"nodemailer":"^6.9.14"},"description":"Zoro FF Store — Free Fire ID selling website with admin panel, QR/UPI payment, UTR + screenshot orders and approve-before-delivery.","engines":{"node":">=22.5"},"license":"UNLICENSED","main":"server.js","name":"zoro-ff-store","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
