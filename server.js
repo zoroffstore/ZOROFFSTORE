@@ -326,15 +326,18 @@ const server = http.createServer(async (req, res) => {
     /* ----- Static frontend ----- */
     if (req.method === 'GET') {
       const rel = p === '/' ? 'index.html' : p.slice(1);
-      const file = path.join(__dirname, 'public', rel);
-      if (file.startsWith(path.join(__dirname, 'public')) && fs.existsSync(file) && fs.statSync(file).isFile()) {
+      let file = path.join(__dirname, 'public', rel);
+      if (!fs.existsSync(file)) file = path.join(__dirname, rel);
+      if ((file.startsWith(path.join(__dirname, 'public')) || file.startsWith(__dirname)) && fs.existsSync(file) && fs.statSync(file).isFile()) {
         res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
         return res.end(fs.readFileSync(file));
       }
       /* SPA fallback */
-      const index = path.join(__dirname, 'public', 'index.html');
+      let index = path.join(__dirname, 'public', 'index.html');
+      if (!fs.existsSync(index)) index = path.join(__dirname, 'index.html');
+      const html = fs.readFileSync(index);
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(fs.readFileSync(index));
+      return res.end(html);
     }
     return sendJson(res, 404, { error: 'Not found' });
   } catch (e) {
